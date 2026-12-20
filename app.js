@@ -22,7 +22,7 @@ function start(){
   ['hAv','pAv'].forEach(i=>$(i).textContent=U.name[0]);
   $('hName').textContent=U.name;$('pName').textContent=U.name;
   cur=Math.min(U.done.length,LESSONS.length-1);
-  render();$('msgs').innerHTML='';
+  render();$('msgs').innerHTML='';getPy().catch(()=>{});
   say('ai','أهلاً '+U.name+'! اسألني عن أي شيء في البرمجة أو الصق كودك وسأساعدك.');
 }
 function lvlIndex(){let l=0;LEVELS.forEach((v,i)=>{if(U.xp>=v.xp)l=i});return l}
@@ -125,16 +125,32 @@ async function viaClaude(k,q){
   const d=await r.json();return d.content?d.content.map(x=>x.text||'').join(''):null;
 }
 async function viaGemini(k,q){
-  for(const m of ['gemini-3.6-flash','gemini-flash-latest']){
+  let err='',models=[],saved=null;
+  try{saved=localStorage.getItem('kody_model')}catch(e){}
+  if(saved)models=[saved];
+  else{
+    models=['gemini-3.6-flash','gemini-flash-latest'];
+    try{
+      const l=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',{headers:{'x-goog-api-key':k}});
+      const d=await l.json();
+      if(d.error)return {err:d.error.message};
+      const f=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/flash/.test(m.name)&&!/(image|tts|live|audio|thinking|exp|robotics)/.test(m.name)).map(m=>m.name.replace('models/',''));
+      f.sort((a,b)=>(/lite/.test(b)?1:0)-(/lite/.test(a)?1:0));
+      models=f.concat(models);
+    }catch(e){err='تعذّر الاتصال بالإنترنت'}
+  }
+  for(const m of models.slice(0,4)){
     try{
       const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},
-        body:JSON.stringify({systemInstruction:{parts:[{text:SYS+'الدرس الحالي: '+LESSONS[cur].t}]},contents:[{role:'user',parts:[{text:q+'\n\nكودي الحالي:\n'+$('code').value}]}]})});
+        body:JSON.stringify({systemInstruction:{parts:[{text:SYS+'الدرس الحالي: '+LESSONS[cur].t+'. أجب بإيجاز.'}]},contents:[{role:'user',parts:[{text:q+'\n\nكودي الحالي:\n'+$('code').value}]}],generationConfig:{maxOutputTokens:700}})});
       const d=await r.json();
+      if(d.error){err=d.error.message;continue}
       const t=d.candidates&&d.candidates[0]&&d.candidates[0].content.parts.map(p=>p.text||'').join('');
-      if(t)return t;
-    }catch(e){}
+      if(t){try{localStorage.setItem('kody_model',m)}catch(e){}return {text:t}}
+    }catch(e){err=String(e)}
   }
-  return null;
+  try{localStorage.removeItem('kody_model')}catch(e){}
+  return {err:err||'لم يصل رد'};
 }
 async function viaFree(q){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
@@ -146,11 +162,13 @@ async function viaFree(q){
 }
 async function ask(){
   const q=$('q').value.trim();if(!q)return;$('q').value='';say('me',q);
-  const b=say('ai','...يفكّر');let k=null,a=null;
+  const b=say('ai','...يفكّر');let k=null,a=null,err='';
   try{k=localStorage.getItem('kody_key')}catch(e){}
-  if(k){try{a=k.startsWith('sk-ant')?await viaClaude(k,q):await viaGemini(k,q)}catch(e){}}
-  if(!a)a=await viaFree(q);
-  b.textContent=a||local(q);
+  if(k){
+    if(k.startsWith('sk-ant')){try{a=await viaClaude(k,q)}catch(e){err=String(e)}}
+    else{const r=await viaGemini(k,q);a=r.text;err=r.err||''}
+  }else{a=await viaFree(q)}
+  b.textContent=a||(err?'⚠ رفضت الخدمة الطلب:\n'+err+'\n\n':'')+local(q);
 }
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
