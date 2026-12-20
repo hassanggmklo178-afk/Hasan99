@@ -124,6 +124,18 @@ async function viaClaude(k,q){
     body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:900,system:SYS+'الدرس الحالي: '+LESSONS[cur].t,messages:[{role:'user',content:q+'\n\nكودي الحالي:\n'+$('code').value}]})});
   const d=await r.json();return d.content?d.content.map(x=>x.text||'').join(''):null;
 }
+async function viaGemini(k,q){
+  for(const m of ['gemini-3.6-flash','gemini-flash-latest']){
+    try{
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},
+        body:JSON.stringify({systemInstruction:{parts:[{text:SYS+'الدرس الحالي: '+LESSONS[cur].t}]},contents:[{role:'user',parts:[{text:q+'\n\nكودي الحالي:\n'+$('code').value}]}]})});
+      const d=await r.json();
+      const t=d.candidates&&d.candidates[0]&&d.candidates[0].content.parts.map(p=>p.text||'').join('');
+      if(t)return t;
+    }catch(e){}
+  }
+  return null;
+}
 async function viaFree(q){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
   try{
