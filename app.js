@@ -148,7 +148,7 @@ async function ask(){
   const q=$('q').value.trim();if(!q)return;$('q').value='';say('me',q);
   const b=say('ai','...يفكّر');let k=null,a=null;
   try{k=localStorage.getItem('kody_key')}catch(e){}
-  if(k){try{a=await viaClaude(k,q)}catch(e){}}
+  if(k){try{a=k.startsWith('sk-ant')?await viaClaude(k,q):await viaGemini(k,q)}catch(e){}}
   if(!a)a=await viaFree(q);
   b.textContent=a||local(q);
 }
