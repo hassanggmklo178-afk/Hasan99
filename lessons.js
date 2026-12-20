@@ -1,0 +1,36 @@
+const EXTRA=[
+{t:'المقارنة والمنطق',d:'المقارنات (<b>&gt; &lt; ===</b>) تعطي true أو false. ونربطها بـ <b>&&</b> (و) أو <b>||</b> (أو).',
+ ex:'console.log(5 > 3);\nconsole.log(2 > 1 && 1 > 5);',task:'اطبع نتيجة: (5 > 3) && (2 > 1) والناتج true.',start:'',ok:o=>o[0]==='true'},
+{t:'حلقة while',d:'حلقة <b>while</b> تستمر ما دام الشرط صحيحاً. انتبه أن تغيّر المتغير داخلها وإلا لن تنتهي.',
+ ex:'let i = 1;\nwhile (i <= 3) {\n  console.log(i);\n  i++;\n}',task:'اطبع العد التنازلي 3 ثم 2 ثم 1 باستخدام while.',start:'',ok:(o,c)=>/while/.test(c)&&o.join(',')==='3,2,1'},
+{t:'جمع الأرقام بحلقة',d:'نستخدم متغيراً يجمع القيم أثناء دوران الحلقة: <b>sum += i</b> تعني أضف i إلى sum.',
+ ex:'let sum = 0;\nfor (let i = 1; i <= 3; i++) {\n  sum += i;\n}\nconsole.log(sum);',task:'اجمع الأرقام من 1 إلى 10 واطبع الناتج (55).',start:'',ok:o=>o[0]==='55'},
+{t:'دوال بمدخلات',d:'الدالة تستقبل قيماً بين القوسين (وسائط) وتستعملها داخلها.',
+ ex:'function hi(n) {\n  return "أهلاً " + n;\n}\nconsole.log(hi("نور"));',task:'اكتب دالة greet تُرجع "مرحباً " + الاسم، ثم اطبع greet("علي").',start:'',ok:(o,c)=>/greet/.test(c)&&o[0]==='مرحباً علي'},
+{t:'الدالة map',d:'<b>map</b> تطبّق عملية على كل عنصر في المصفوفة وتُرجع مصفوفة جديدة. و<b>join</b> تجمعها في نص.',
+ ex:'let r = [1,2].map(x => x * 10);\nconsole.log(r.join(","));',task:'ضاعف عناصر [1,2,3] باستخدام map واطبعها بـ join(",") والناتج 2,4,6.',start:'',ok:(o,c)=>/map/.test(c)&&o[0]==='2,4,6'},
+{t:'الدالة filter',d:'<b>filter</b> تُبقي فقط العناصر التي يتحقق فيها الشرط. والباقي من القسمة يُحسب بـ <b>%</b>.',
+ ex:'let r = [1,2,3,4].filter(x => x % 2 === 0);\nconsole.log(r.join(","));',task:'من [1,2,3,4,5,6] احتفظ بالأعداد الزوجية فقط واطبعها بـ join(",") (2,4,6).',start:'',ok:(o,c)=>/filter/.test(c)&&o[0]==='2,4,6'},
+{t:'الكائنات Objects',d:'الكائن يخزّن بيانات بأسماء: <b>{ name: "علي", age: 15 }</b> ونصل لقيمة بالنقطة: <b>person.name</b>.',
+ ex:'let p = { name: "علي", age: 15 };\nconsole.log(p.age);',task:'أنشئ كائناً باسم person فيه name بقيمة "سارة" ثم اطبع person.name.',start:'',ok:(o,c)=>/person\s*=\s*\{/.test(c)&&o[0]==='سارة'},
+{t:'مشروع: FizzBuzz',d:'تحدٍّ مشهور: اطبع الأرقام 1 إلى 15، لكن بدل مضاعفات 3 اطبع Fizz، ومضاعفات 5 اطبع Buzz، ومضاعفات الاثنين معاً FizzBuzz.',
+ ex:'// تلميح: استخدم i % 3 === 0',task:'نفّذ FizzBuzz من 1 إلى 15.',start:'',ok:o=>o.join('|')==='1|2|Fizz|4|Buzz|Fizz|7|8|Fizz|Buzz|11|Fizz|13|14|FizzBuzz'}
+];
+const HELP=[
+['استخدم console.log("نص")','console.log("مرحباً");'],
+['let age = 20; ثم اطبع age','let age = 20;\nconsole.log(age);'],
+['الضرب أولاً ثم الجمع','console.log(5 + 3 * 2);'],
+['استخدم "برمجة".length','console.log("برمجة".length);'],
+['if (n > 5) { console.log("كبير"); }','let n = 10;\nif (n > 5) {\n  console.log("كبير");\n}'],
+['for (let i = 1; i <= 5; i++)','for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}'],
+['function double(x) { return x * 2; }','function double(x) {\n  return x * 2;\n}\nconsole.log(double(4));'],
+['a.push(4) ثم a.length','let a = [1,2,3];\na.push(4);\nconsole.log(a.length);'],
+['اكتب المقارنتين داخل قوسين وربطهما بـ &&','console.log((5 > 3) && (2 > 1));'],
+['ابدأ بـ let i = 3 واستخدم i--','let i = 3;\nwhile (i >= 1) {\n  console.log(i);\n  i--;\n}'],
+['sum += i داخل الحلقة','let sum = 0;\nfor (let i = 1; i <= 10; i++) {\n  sum += i;\n}\nconsole.log(sum);'],
+['return "مرحباً " + name','function greet(name) {\n  return "مرحباً " + name;\n}\nconsole.log(greet("علي"));'],
+['[1,2,3].map(x => x * 2)','let r = [1,2,3].map(x => x * 2);\nconsole.log(r.join(","));'],
+['الشرط: x % 2 === 0','let r = [1,2,3,4,5,6].filter(x => x % 2 === 0);\nconsole.log(r.join(","));'],
+['let person = { name: "سارة" };','let person = { name: "سارة" };\nconsole.log(person.name);'],
+['افحص 15 أولاً (i % 15) ثم 3 ثم 5','for (let i = 1; i <= 15; i++) {\n  if (i % 15 === 0) console.log("FizzBuzz");\n  else if (i % 3 === 0) console.log("Fizz");\n  else if (i % 5 === 0) console.log("Buzz");\n  else console.log(i);\n}']
+];
