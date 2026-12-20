@@ -1,6 +1,6 @@
 {
- "name": "كودي — تعلّم البرمجة",
- "short_name": "كودي",
+ "name": "Programming",
+ "short_name": "Programming",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
