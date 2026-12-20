@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="icon-192.png">
+<title>كودي — تعلّم البرمجة من الصفر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="login">
+  <div>
+    <h1>تعلّم البرمجة<br>من <span>الصفر</span> خطوة بخطوة</h1>
+    <p>دروس قصيرة مرتبة، ومحرر أكواد تجرّب فيه مباشرة، ومساعد ذكي بجانبك. اكتب اسمك وابدأ رحلتك من البرونز حتى الأسطوري.</p>
+    <div class="field">
+      <input id="nameIn" placeholder="اكتب اسمك هنا" maxlength="20" autocomplete="off">
+      <button class="btn" onclick="enter()">ابدأ التعلّم</button>
+    </div>
+  </div>
+  <div class="hero">
+    <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d5efc"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+      <rect x="30" y="40" width="400" height="260" rx="22" fill="#131a30" stroke="#27325a" stroke-width="2"/>
+      <rect x="30" y="40" width="400" height="44" rx="22" fill="#1a2340"/>
+      <circle cx="64" cy="62" r="7" fill="#fb7185"/><circle cx="88" cy="62" r="7" fill="#fbbf24"/><circle cx="112" cy="62" r="7" fill="#34d399"/>
+      <g font-family="Fira Code,monospace" font-size="17" direction="ltr">
+        <text x="56" y="125" fill="#c084fc">function</text><text x="140" y="125" fill="#22d3ee">hello</text><text x="190" y="125" fill="#e2e8ff">() {</text>
+        <text x="76" y="158" fill="#e2e8ff">console.</text><text x="150" y="158" fill="#fbbf24">log</text><text x="176" y="158" fill="#34d399">("أهلاً بالعالم")</text>
+        <text x="56" y="191" fill="#e2e8ff">}</text>
+        <text x="56" y="235" fill="#8d9bc7">// جرّبه الآن</text>
+        <rect x="56" y="250" width="10" height="22" fill="#22d3ee"/>
+      </g>
+      <rect x="260" y="230" width="190" height="130" rx="18" fill="url(#g)"/>
+      <text x="355" y="285" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="Cairo">★ 160</text>
+      <text x="355" y="325" text-anchor="middle" font-size="18" fill="#fff" font-family="Cairo">مستوى أسطوري</text>
+      <circle cx="60" cy="340" r="26" fill="#cd7f32"/><circle cx="118" cy="340" r="26" fill="#cbd5e1"/><circle cx="176" cy="340" r="26" fill="#fbbf24"/>
+    </svg>
+  </div>
+</section>
+
+<section id="app" class="hidden">
+<header>
+  <div class="logo"><i>&lt;/&gt;</i> كودي</div>
+  <div class="me" onclick="logout()" title="تسجيل الخروج"><div class="av" id="hAv"></div><b id="hName"></b></div>
+</header>
+<main>
+  <aside>
+    <div class="card prof">
+      <div class="av" id="pAv"></div>
+      <h3 id="pName"></h3>
+      <span class="badge" id="pLvl"></span>
+      <div class="small"><span id="pXp">0</span> نقطة خبرة · <span id="pNext"></span></div>
+      <div class="bar"><div id="pBar"></div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">مسار التعلّم</h3>
+      <div class="path" id="path"></div>
+    </div>
+  </aside>
+
+  <div class="work">
+    <div class="card lesson" id="lesson"></div>
+    <div class="card">
+      <div class="editor">
+        <div class="pane">
+          <h4>لوحة الكتابة <span class="small">JavaScript</span></h4>
+          <textarea id="code" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <h4>النتيجة</h4>
+          <div class="out" id="out">اضغط «شغّل الكود» لرؤية النتيجة هنا.</div>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn" onclick="run(false)">▶ شغّل الكود</button>
+        <button class="btn ghost" onclick="run(true)">✔ تحقّق من الحل</button>
+        <button class="btn ghost" onclick="hint()">💡 تلميح</button>
+        <button class="btn ghost" onclick="sol()">🔑 الحل</button>
+        <button class="btn ghost" onclick="resetCode()">↺ أعد الكود</button>
+        <span class="msg" id="msg"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">🤖 مساعدك الذكي</h3>
+      <div class="chat">
+        <div class="msgs" id="msgs"></div>
+        <div class="ask"><input id="q" placeholder="اسأل: ما هو المتغير؟ لماذا لا يعمل كودي؟" onkeydown="if(event.key==='Enter')ask()"><button class="btn" onclick="ask()">إرسال</button></div>
+      </div>
+      <details style="margin-top:10px"><summary class="small" style="cursor:pointer">ربط ذكاء اصطناعي حقيقي (اختياري)</summary>
+        <div class="set"><input id="key" type="password" placeholder="مفتاح Anthropic API الخاص بك"><button class="btn ghost" onclick="saveKey()">حفظ</button></div>
+        <p class="small" style="margin-top:6px">يُحفظ المفتاح في متصفحك فقط. بدونه يعمل المساعد المحلي المبسّط.</p>
+      </details>
+    </div>
+  </div>
+</main>
+</section>
+
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
