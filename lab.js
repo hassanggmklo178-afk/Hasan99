@@ -47,11 +47,13 @@ function chk(){
 };
 const L=id=>document.getElementById(id);
 function tab(t){
-  L('learn').classList.toggle('hidden',t!=='learn');
-  L('lab').classList.toggle('hidden',t!=='lab');
-  L('tL').classList.toggle('on',t==='learn');
-  L('tB').classList.toggle('on',t==='lab');
-  if(t==='lab'&&!L('frame').srcdoc)labRun();
+  const a=L('learn'),b=L('lab');
+  if(!a||!b){alert('ينقص قسم في index.html: تأكد من id="learn" و id="lab"');return}
+  a.classList.toggle('hidden',t!=='learn');
+  b.classList.toggle('hidden',t!=='lab');
+  if(L('tL'))L('tL').classList.toggle('on',t==='learn');
+  if(L('tB'))L('tB').classList.toggle('on',t==='lab');
+  if(t==='lab'&&L('frame')&&!L('frame').srcdoc)labRun();
 }
 function labRun(){
   const c=L('labCode').value;
