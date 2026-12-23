@@ -34,9 +34,11 @@ function render(){
   $('pXp').textContent=U.xp;
   $('pNext').textContent=N?'المتبقي للمستوى التالي '+(N.xp-U.xp):'وصلت لأعلى مستوى!';
   $('pBar').style.width=(N?(U.xp-L.xp)/(N.xp-L.xp)*100:100)+'%';
-  $('path').innerHTML=LESSONS.map((s,i)=>{
-    const done=U.done.includes(i),lock=i>U.done.length;
-    return `<button class="step ${done?'done':''} ${i===cur?'cur':''} ${lock?'lock':''}" onclick="go(${i})"><span class="n">${done?'✓':i+1}</span>${s.t}</button>`}).join('');
+  let lastStage='';
+$('path').innerHTML=LESSONS.map((s,i)=>{
+  const done=U.done.includes(i),lock=i>U.done.length,st=s.stage||'المرحلة 1: الأساسيات';
+  const h=st!==lastStage?`<div class="stage">${st}</div>`:'';lastStage=st;
+  return h+`<button class="step ${done?'done':''} ${i===cur?'cur':''} ${lock?'lock':''}" onclick="go(${i})"><span class="n">${done?'✓':i+1}</span>${s.t}</button>`}).join('');
   const s=LESSONS[cur];
   $('lesson').innerHTML=`<div class="small">الخطوة ${cur+1} من ${LESSONS.length}</div><h2>${s.t}</h2><p>${s.d}</p>
   <div class="sec"><h4>🎯 متى نستخدمه؟</h4><p>${s.use}</p></div>
@@ -172,4 +174,4 @@ async function ask(){
 }
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const saved=load();if(saved){U=saved;$('nameIn').value=U.name}
+const saved=load();if(saved){U=saved;$('nameIn').value=U.name;start()}
