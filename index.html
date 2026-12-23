@@ -44,9 +44,10 @@
 <section id="app" class="hidden">
 <header>
   <div class="logo"><i>&lt;/&gt;</i> Programming</div>
+  <nav class="tabs"><button id="tL" class="on" onclick="tab('learn')">📚 التعلّم</button><button id="tB" onclick="tab('lab')">🧪 المختبر</button></nav>
   <div class="me" onclick="logout()" title="تسجيل الخروج"><div class="av" id="hAv"></div><b id="hName"></b></div>
 </header>
-<main>
+<main id="learn">
   <aside>
     <div class="card prof">
       <div class="av" id="pAv"></div>
@@ -96,10 +97,27 @@
     </div>
   </div>
 </main>
+  <main id="lab" class="hidden" style="grid-template-columns:1fr">
+  <div class="card">
+    <h3 style="margin-bottom:6px">🧪 مختبر الأكواد</h3>
+    <p class="small" style="margin-bottom:10px">اكتب كود HTML وCSS وJavaScript لأي لعبة أو صفحة أو أداة، ثم اضغط تشغيل لتراها وتجرّبها بالأسفل. اطلب من المساعد الذكي كتابة لعبة بـ HTML وJavaScript والصقها هنا.</p>
+    <div class="acts" style="margin:0 0 10px">
+      <select id="labTpl" onchange="labTpl()"><option value="">📂 أمثلة جاهزة...</option><option value="snake">🐍 لعبة الثعبان</option><option value="guess">🔢 لعبة تخمين الرقم</option><option value="blank">📄 صفحة فارغة</option></select>
+      <button class="btn" onclick="labRun()">▶ تشغيل</button>
+      <button class="btn ghost" onclick="labFull()">⛶ ملء الشاشة</button>
+    </div>
+    <textarea id="labCode" spellcheck="false" style="height:260px"></textarea>
+  </div>
+  <div class="card">
+    <h4 style="margin-bottom:8px">المعاينة والتجربة</h4>
+    <iframe id="frame" sandbox="allow-scripts allow-modals" title="preview"></iframe>
+  </div>
+  </main>
 </section>
 
 <script src="lessons.js"></script>
   <script src="lessons2.js"></script>
 <script src="app.js"></script>
+  <script src="lab.js"></script>
 </body>
 </html>
