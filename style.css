@@ -69,3 +69,4 @@ textarea:focus{border-color:var(--a)}
 .cmd code{font-family:'Fira Code',monospace;direction:ltr;text-align:left;color:#a5f3fc;font-size:14px;white-space:pre-wrap}
 .cmd span{color:#c6d0f0;line-height:1.8;font-size:15px}
 pre.res{color:#86efac;margin-top:4px}
+.stage{margin:12px 4px 4px;color:var(--b);font-weight:800;font-size:13px}
