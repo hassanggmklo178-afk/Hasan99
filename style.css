@@ -70,3 +70,9 @@ textarea:focus{border-color:var(--a)}
 .cmd span{color:#c6d0f0;line-height:1.8;font-size:15px}
 pre.res{color:#86efac;margin-top:4px}
 .stage{margin:12px 4px 4px;color:var(--b);font-weight:800;font-size:13px}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:14px}
+.tabs button{background:none;color:var(--mute);font-weight:800;padding:8px 14px;border-radius:10px;font-size:14px}
+.tabs button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+#frame{width:100%;height:480px;border:1px solid var(--line);border-radius:12px;background:#fff}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit}
+@media(max-width:600px){.logo{font-size:0}.logo i{font-size:15px}header{padding:10px 12px}}
