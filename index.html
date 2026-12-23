@@ -34,7 +34,7 @@
         <rect x="56" y="250" width="10" height="22" fill="#22d3ee"/>
       </g>
       <rect x="260" y="230" width="190" height="130" rx="18" fill="url(#g)"/>
-      <text x="355" y="285" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="Cairo">★ 240</text>
+      <text x="355" y="285" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="Cairo">★ 1200</text>
       <text x="355" y="325" text-anchor="middle" font-size="18" fill="#fff" font-family="Cairo">مستوى أسطوري</text>
       <circle cx="60" cy="340" r="26" fill="#cd7f32"/><circle cx="118" cy="340" r="26" fill="#cbd5e1"/><circle cx="176" cy="340" r="26" fill="#fbbf24"/>
     </svg>
@@ -44,9 +44,13 @@
 <section id="app" class="hidden">
 <header>
   <div class="logo"><i>&lt;/&gt;</i> Programming</div>
-  <nav class="tabs"><button id="tL" class="on" onclick="tab('learn')">📚 التعلّم</button><button id="tB" onclick="tab('lab')">🧪 المختبر</button></nav>
+  <nav class="tabs">
+    <button id="tL" class="on" onclick="tab('learn')">📚 التعلّم</button>
+    <button id="tB" onclick="tab('lab')">🧪 المختبر</button>
+  </nav>
   <div class="me" onclick="logout()" title="تسجيل الخروج"><div class="av" id="hAv"></div><b id="hName"></b></div>
 </header>
+
 <main id="learn">
   <aside>
     <div class="card prof">
@@ -91,18 +95,24 @@
         <div class="ask"><input id="q" placeholder="اسأل عن أي شيء في البرمجة" onkeydown="if(event.key==='Enter')ask()"><button class="btn" onclick="ask()">إرسال</button></div>
       </div>
       <details style="margin-top:10px"><summary class="small" style="cursor:pointer">ربط مفتاح API لإجابات أقوى (اختياري)</summary>
-        <div class="set"><input id="key" type="password" placeholder="مفتاح Anthropic API الخاص بك"><button class="btn ghost" onclick="saveKey()">حفظ</button></div>
+        <div class="set"><input id="key" type="password" placeholder="مفتاح Gemini أو Anthropic"><button class="btn ghost" onclick="saveKey()">حفظ</button></div>
         <p class="small" style="margin-top:6px">يُحفظ المفتاح في متصفحك فقط.</p>
       </details>
     </div>
   </div>
 </main>
-  <main id="lab" class="hidden" style="grid-template-columns:1fr">
+
+<main id="lab" class="hidden" style="grid-template-columns:1fr">
   <div class="card">
     <h3 style="margin-bottom:6px">🧪 مختبر الأكواد</h3>
-    <p class="small" style="margin-bottom:10px">اكتب كود HTML وCSS وJavaScript لأي لعبة أو صفحة أو أداة، ثم اضغط تشغيل لتراها وتجرّبها بالأسفل. اطلب من المساعد الذكي كتابة لعبة بـ HTML وJavaScript والصقها هنا.</p>
+    <p class="small" style="margin-bottom:10px">اكتب كود HTML وCSS وJavaScript لأي لعبة أو صفحة أو أداة، ثم اضغط تشغيل لتجرّبها بالأسفل. اطلب من المساعد الذكي كتابة لعبة بـ HTML وJavaScript في ملف واحد والصقها هنا.</p>
     <div class="acts" style="margin:0 0 10px">
-      <select id="labTpl" onchange="labTpl()"><option value="">📂 أمثلة جاهزة...</option><option value="snake">🐍 لعبة الثعبان</option><option value="guess">🔢 لعبة تخمين الرقم</option><option value="blank">📄 صفحة فارغة</option></select>
+      <select id="labTpl" onchange="labTpl()">
+        <option value="">📂 أمثلة جاهزة...</option>
+        <option value="snake">🐍 لعبة الثعبان</option>
+        <option value="guess">🔢 لعبة تخمين الرقم</option>
+        <option value="blank">📄 صفحة فارغة</option>
+      </select>
       <button class="btn" onclick="labRun()">▶ تشغيل</button>
       <button class="btn ghost" onclick="labFull()">⛶ ملء الشاشة</button>
     </div>
@@ -112,12 +122,12 @@
     <h4 style="margin-bottom:8px">المعاينة والتجربة</h4>
     <iframe id="frame" sandbox="allow-scripts allow-modals" title="preview"></iframe>
   </div>
-  </main>
+</main>
 </section>
 
 <script src="lessons.js"></script>
-  <script src="lessons2.js"></script>
+<script src="lessons2.js"></script>
 <script src="app.js"></script>
-  <script src="lab.js"></script>
+<script src="lab.js"></script>
 </body>
 </html>
